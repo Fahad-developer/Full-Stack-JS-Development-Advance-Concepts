@@ -1,0 +1,73 @@
+┌────────────── second (optional)
+│ ┌──────────── minute (0 - 59)
+│ │ ┌────────── hour (0 - 23)
+│ │ │ ┌──────── day of month (1 - 31)
+│ │ │ │ ┌────── month (1 - 12)
+│ │ │ │ │ ┌──── day of week (0 - 6) (Sunday = 0)
+│ │ │ │ │ │
+│ │ │ │ │ │
+* * * * * *
+
+
+| Expression     | Meaning                  |
+| -------------- | ------------------------ |
+| `* * * * *`    | Every minute             |
+| `0 * * * *`    | Every hour               |
+| `0 9 * * *`    | Every day at 9 AM        |
+| `0 0 * * 0`    | Every Sunday at midnight |
+| `*/10 * * * *` | Every 10 minutes         |
+
+
+
+
+
+
+🔹 Simple Definition:
+
+CRON Job = “Automatically time-based task jo backend me repeat hoti rahti hai.”
+
+🔹 Real-Life Examples
+Use Case	                Description
+🕒 Daily Email Reports	    Har din subha 9 baje users ko summary email bhejna
+💾 Database Backup	        Har raat 12 baje DB backup banana
+🧹 Cache Cleanup	        Har ghante expired cache delete karna
+📊 Analytics Update	        Har 30 min me analytics recalculate karna
+📬 Reminder Emails	        Har din pending users ko reminder bhejna
+
+🔹 Production me CRON Jobs kyu use karte hain?
+
+✅ Automation: Repeated manual work se bachna
+✅ Reliability: Time-based tasks hamesha schedule pe chalte hain
+✅ Performance: Background me kaam hota hai (user ko wait nahi karna padta)
+✅ Integration: Database cleanup, emails, analytics, etc.
+
+
+cron jobs run karne ke liye.
+Bas tum cron job file ko import kar do kahin bhi (jaise server.js ya config/cron.js),
+aur wo automatically background me schedule ho jati hai 🚀
+
+Summary:
+
+CRON Job ek automatic, time-based background task hoti hai jo har specific time pe kuch actions 
+perform karti hai — jaise emails, backups, ya cleanup.
+Node.js me ye node-cron ke zariye implement hoti hai aur backend automation ka core part hai.
+
+
+Folder Structure:
+
+my-app/
+│
+├── src/
+│   ├── controllers/
+│   │   └── userController.js
+│   ├── jobs/
+│   │   └── emailJob.js         <-- CRON job yahan hoti hai
+│   ├── services/
+│   │   └── emailService.js     <-- Email bhejne ka logic
+│   ├── config/
+│   │   └── cron.js             <-- Cron scheduler setup
+│   ├── app.js                  <-- Express app
+│   └── server.js               <-- Server start hone wala file
+│
+├── package.json
+└── .env
